@@ -1,0 +1,62 @@
+[
+  {
+    "key": "primary",
+    "label": "明前龙井成交可比",
+    "judgments": {
+      "L-11": 3,
+      "L-31": 2,
+      "L-41": 1
+    },
+    "request": {
+      "text": "西湖 龙井 明前",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "region": "西湖",
+        "cultivar": "龙井43",
+        "process": "烘炒",
+        "grade": 2,
+        "grams": 2500,
+        "lookback": 45
+      }
+    }
+  },
+  {
+    "key": "secondary",
+    "label": "限定近一周",
+    "judgments": {
+      "L-11": 3
+    },
+    "request": {
+      "text": "西湖 龙井 明前",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "region": "西湖",
+        "cultivar": "龙井43",
+        "process": "烘炒",
+        "grade": 2,
+        "grams": 2500,
+        "lookback": 7
+      }
+    }
+  },
+  {
+    "key": "exception",
+    "label": "无有效匹配",
+    "judgments": {},
+    "request": {
+      "text": "英红 紧压 茶",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "region": "英德",
+        "cultivar": "英红九号",
+        "process": "紧压",
+        "grade": 2,
+        "grams": 2500,
+        "lookback": 45
+      }
+    }
+  }
+]
