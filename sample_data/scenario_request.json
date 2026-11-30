@@ -1,0 +1,19 @@
+{
+  "text": "西湖 龙井 明前",
+  "as_of": "2026-11-29T11:00:00+08:00",
+  "top_k": 5,
+  "criteria": {
+    "region": "西湖",
+    "cultivar": "龙井43",
+    "process": "烘炒",
+    "grade": 2,
+    "grams": 2500,
+    "lookback": 45
+  },
+  "scenarios": [
+    {"grade": 2, "grams": 2500, "lookback": 45},
+    {"grade": 2, "grams": 4000, "lookback": 45},
+    {"grade": 3, "grams": 2500, "lookback": 45},
+    {"grade": 1, "grams": 4000, "lookback": 45}
+  ]
+}

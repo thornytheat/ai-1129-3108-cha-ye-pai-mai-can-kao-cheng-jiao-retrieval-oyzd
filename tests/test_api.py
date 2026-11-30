@@ -38,3 +38,24 @@ def test_evaluate_keeps_empty_truth_count():
     assert response.status_code==200
     assert response.json()['cases']==3
     assert response.json()['empty_truth']==1
+
+
+def test_scenario_plan_and_issue_round_trip():
+    sample=client.get('/api/v1/scenario_issue/sample').json()
+    planned=client.post('/api/v1/scenario_issue/plan',json=sample)
+    assert planned.status_code==200
+    body=planned.json()
+    assert body['status']=='需核实'
+    answer={'field':body['question']['field'],'value':body['question']['options'][0]}
+    issued=client.post('/api/v1/scenario_issue',json={**sample,'answer':answer})
+    assert issued.status_code==200
+    assert issued.json()['status']=='已签发'
+
+
+def test_scenario_wrong_field_is_422():
+    sample=client.get('/api/v1/scenario_issue/sample').json()
+    planned=client.post('/api/v1/scenario_issue/plan',json=sample).json()
+    wrong='grams' if planned['question']['field']=='grade' else 'grade'
+    response=client.post('/api/v1/scenario_issue',json={**sample,'answer':{'field':wrong,'value':2}})
+    assert response.status_code==422
+    assert response.json()['code']=='ANSWER_FIELD'

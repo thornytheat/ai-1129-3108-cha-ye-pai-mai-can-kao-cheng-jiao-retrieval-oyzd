@@ -6,7 +6,8 @@ from .terroir_similarity.service import retrieve
 from .comparable_gate.service import assess,review_matrix
 from .weighted_estimate.service import select,text_baseline,shortlist_tradeoffs
 from .valuation_review.service import trace,evaluate_results
-from .settings import case_records,source_records
+from .scenario_issue.service import issue as issue_scenarios,plan as plan_scenarios
+from .settings import case_records,scenario_record,source_records
 
 
 class SearchPipeline(namedtuple('SearchPipeline','request view recall eligibility selection')):
@@ -58,3 +59,15 @@ def sample_case(wanted):
 def sample_run(wanted):
     preset=sample_case(wanted)
     return run_search(preset['request'],source_records())
+
+
+def scenario_plan(payload,records):
+    return plan_scenarios(payload,records)
+
+
+def scenario_issue(payload,records):
+    return issue_scenarios(payload,records)
+
+
+def sample_scenario():
+    return scenario_record()

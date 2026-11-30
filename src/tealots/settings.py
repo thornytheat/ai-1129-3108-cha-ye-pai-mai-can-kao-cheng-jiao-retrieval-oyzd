@@ -44,3 +44,10 @@ def case_records():
             raise ValueError('样例须有唯一单号')
         seen.add(name)
     return scenarios
+
+
+def scenario_record():
+    application=read_json(named_ledger('scenario_request.json'))
+    if not isinstance(application,dict):
+        raise ValueError('多套条件样例应为申请单对象')
+    return application

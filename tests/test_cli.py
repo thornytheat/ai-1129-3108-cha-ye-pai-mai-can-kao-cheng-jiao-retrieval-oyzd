@@ -33,3 +33,14 @@ def test_cli_custom_request_does_not_mutate_samples(capsys,tmp_path):
     result=json.loads(capsys.readouterr().out)
     assert len(result['results'])==1
     assert settings.case_records()[0]['request']['top_k']>1
+
+
+def test_cli_scenario_plan_and_answer(capsys,tmp_path):
+    assert main(['scenario'])==0
+    planned=json.loads(capsys.readouterr().out)
+    assert planned['status']=='需核实'
+    answer=tmp_path/'answer.json'
+    answer.write_text(json.dumps({'field':planned['question']['field'],'value':planned['question']['options'][0]}),encoding='utf-8')
+    assert main(['scenario','--answer',str(answer)])==0
+    issued=json.loads(capsys.readouterr().out)
+    assert issued['status']=='已签发'

@@ -12,6 +12,7 @@
 | M4 | comparable_gate | 业务硬约束与裁决理由 | `src/tealots/comparable_gate/rules.py` | `tests/test_comparable_gate.py` |
 | M5 | weighted_estimate | 业务价值重排和结果摘要 | `src/tealots/weighted_estimate/scoring.py` | `tests/test_weighted_estimate.py` |
 | M6 | valuation_review | 批内守恒、基线对比与结果复核 | `src/tealots/valuation_review/metrics.py` | `tests/test_valuation_review.py` |
+| M7 | scenario_issue | 多套条件分别检索、交集签发与单项核实 | `src/tealots/scenario_issue/service.py` | `tests/test_scenario_issue.py` |
 
 ## 风险与验证
 
@@ -24,3 +25,8 @@
 | TRAP-50 | 把关键词与业务原始得分直接相加 | `src/tealots/terroir_similarity/matching.py` | `tests/test_terroir_similarity.py::test_rank_fusion_is_scale_invariant` |
 | TRAP-43 | 无正例单据评估除零 | `src/tealots/valuation_review/metrics.py` | `tests/test_valuation_review.py::test_empty_truth_kept_as_separate_slice` |
 | TRAP-53 | 回放顺序改变单据得分 | `src/tealots/valuation_review/metrics.py` | `tests/test_valuation_review.py::test_batch_does_not_change_short_request` |
+| TRAP-61 | 把几套条件的取值拼成新组合检索 | `src/tealots/scenario_issue/service.py` | `tests/test_scenario_issue.py::test_composed_combination_is_not_searched` |
+| TRAP-62 | 跨套混排导致截位排序失真 | `src/tealots/scenario_issue/service.py` | `tests/test_scenario_issue.py::test_each_scenario_matches_standalone_search` |
+| TRAP-63 | 问项未按最不利答复最大化可签 | `src/tealots/scenario_issue/service.py` | `tests/test_scenario_issue.py::test_question_maximises_worst_case_signed` |
+| TRAP-64 | 答复对不上仍签发 | `src/tealots/scenario_issue/service.py` | `tests/test_scenario_issue.py::test_unmatched_answer_is_returned` |
+| TRAP-65 | 输入换序后签发结果或问项漂移 | `src/tealots/scenario_issue/service.py` | `tests/test_scenario_issue.py::test_reordering_scenarios_and_ledger_is_reproducible` |
